@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>KARATE DO | PANTERA KAI</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  text-align: center;
+  padding: 35px 15px 20px;
+  background: linear-gradient(#250606, #080808);
+}
+
+.crest {
+  font-size: 75px;
+  filter: drop-shadow(0 0 15px red);
+}
+
+.dojo {
+  color: #e32626;
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: 4px;
+}
+
+.subtitle {
+  color: #aaa;
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-top: 8px;
+}
+
+.hero {
+  min-height: 390px;
+  padding: 35px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background:
+    linear-gradient(0deg, #080808 5%, transparent 100%),
+    radial-gradient(ellipse at 50% 35%, #651111, #150707 55%, #080808);
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 38px;
+  letter-spacing: 5px;
+  text-shadow: 0 0 15px #b00000;
+}
+
+.hero p {
+  color: #bbb;
+  margin: 12px 0 25px;
+  font-size: 13px;
+}
+
+button {
+  border: none;
+  background: #b51212;
+  color: white;
+  padding: 17px;
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  border-radius: 5px;
+  width: 100%;
+  cursor: pointer;
+}
+
+main {
+  padding: 20px;
+}
+
+h2 {
+  font-size: 18px;
+  margin-bottom: 15px;
+  border-left: 4px solid red;
+  padding-left: 10px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.card {
+  background: #171717;
+  border: 1px solid #481010;
+  padding: 22px 12px;
+  border-radius: 8px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.card .symbol {
+  font-size: 35px;
+  margin-bottom: 12px;
+}
+
+.card h3 {
+  color: #ef3333;
+  font-size: 15px;
+}
+
+.card p {
+  font-size: 11px;
+  color: #aaa;
+  margin-top: 8px;
+}
+
+footer {
+  text-align: center;
+  color: #666;
+  padding: 30px 10px;
+  font-size: 11px;
+}
+
+.page {
+  display: none;
+  padding: 25px 20px;
+}
+
+.page.active {
+  display: block;
+}
+
+.back {
+  margin-top: 20px;
+  background: #292929;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="crest">🐈‍⬛</div>
+  <div class="dojo">PANTERA KAI</div>
+  <div class="subtitle">DOJO DE KARATÊ</div>
+</header>
+
+<section class="hero" id="home">
+  <h1>KARATE DO</h1>
+  <p>DISCIPLINA • HONRA • EVOLUÇÃO</p>
+  <button onclick="openPage('treino')">
+    INICIAR TREINAMENTO
+  </button>
+</section>
+
+<main id="menu">
+  <h2>ÁREAS DE TREINAMENTO</h2>
+
+  <div class="cards">
+    <div class="card" onclick="openPage('karate')">
+      <div class="symbol">🥋</div>
+      <h3>KARATÊ</h3>
+      <p>Técnicas, bases e fundamentos</p>
+    </div>
+
+    <div class="card" onclick="openPage('alongamento')">
+      <div class="symbol">🧘</div>
+      <h3>ALONGAMENTOS</h3>
+      <p>Mobilidade e flexibilidade</p>
+    </div>
+
+    <div class="card" onclick="openPage('treino')">
+      <div class="symbol">🔥</div>
+      <h3>TREINAMENTOS</h3>
+      <p>Rotinas e exercícios</p>
+    </div>
+
+    <div class="card" onclick="openPage('progresso')">
+      <div class="symbol">📈</div>
+      <h3>PROGRESSO</h3>
+      <p>Acompanhe sua evolução</p>
+    </div>
+  </div>
+</main>
+
+<section class="page" id="karate">
+  <h2>ÁREA DE KARATÊ</h2>
+  <p>Fundamentos, bases, socos, chutes, defesas e katas.</p>
+  <button class="back" onclick="goHome()">VOLTAR</button>
+</section>
+
+<section class="page" id="alongamento">
+  <h2>ALONGAMENTOS</h2>
+  <p>Mobilidade de quadril, ombros, pernas e costas.</p>
+  <button class="back" onclick="goHome()">VOLTAR</button>
+</section>
+
+<section class="page" id="treino">
+  <h2>TREINAMENTO</h2>
+  <p>Prepare-se para treinar com disciplina e segurança.</p>
+  <button class="back" onclick="goHome()">VOLTAR</button>
+</section>
+
+<section class="page" id="progresso">
+  <h2>MEU PROGRESSO</h2>
+  <p>Sua evolução será registrada nesta área.</p>
+  <button class="back" onclick="goHome()">VOLTAR</button>
+</section>
+
+<footer>
+  PANTERA KAI © 2026<br>
+  O CAMINHO DO KARATÊ
+</footer>
+
+<script>
+function openPage(id) {
+  document.getElementById('home').style.display = 'none';
+  document.getElementById('menu').style.display = 'none';
+
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function goHome() {
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+
+  document.getElementById('home').style.display = 'flex';
+  document.getElementById('menu').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+</script>
+
+</body>
+</html>
