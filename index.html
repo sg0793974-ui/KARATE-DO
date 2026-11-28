@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080808">
+<meta name="description" content="KARATE DO — PANTERA KAI. Disciplina, honra e evolução.">
 <title>KARATE DO | PANTERA KAI</title>
 
 <style>
@@ -22,12 +23,14 @@ body {
 
 header {
   text-align: center;
-  padding: 35px 15px 20px;
+  padding: 25px 15px 20px;
   background: linear-gradient(#250606, #080808);
 }
 
-.crest {
-  font-size: 75px;
+.crest img {
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
   filter: drop-shadow(0 0 15px red);
 }
 
@@ -46,8 +49,8 @@ header {
 }
 
 .hero {
-  min-height: 390px;
-  padding: 35px 22px;
+  min-height: 430px;
+  padding: 25px 22px 35px;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -55,6 +58,15 @@ header {
     linear-gradient(0deg, #080808 5%, transparent 100%),
     radial-gradient(ellipse at 50% 35%, #651111, #150707 55%, #080808);
   text-align: center;
+}
+
+.character {
+  width: 100%;
+  max-width: 320px;
+  max-height: 260px;
+  object-fit: contain;
+  margin: 0 auto 20px;
+  filter: drop-shadow(0 0 18px #8b0000);
 }
 
 .hero h1 {
@@ -80,6 +92,11 @@ button {
   border-radius: 5px;
   width: 100%;
   cursor: pointer;
+}
+
+button:active,
+.card:active {
+  transform: scale(.98);
 }
 
 main {
@@ -134,10 +151,16 @@ footer {
 .page {
   display: none;
   padding: 25px 20px;
+  min-height: 55vh;
 }
 
 .page.active {
   display: block;
+}
+
+.page p {
+  color: #bbb;
+  line-height: 1.7;
 }
 
 .back {
@@ -145,29 +168,52 @@ footer {
   background: #292929;
 }
 
+@media (max-width: 360px) {
+  .hero h1 {
+    font-size: 30px;
+  }
+
+  .dojo {
+    font-size: 22px;
+  }
+}
 </style>
 </head>
 
 <body>
 
 <header>
-  <div class="crest">🐈‍⬛</div>
+  <div class="crest">
+    <img src="pantera-kai.png" alt="Brasão oficial PANTERA KAI">
+  </div>
+
   <div class="dojo">PANTERA KAI</div>
   <div class="subtitle">DOJO DE KARATÊ</div>
 </header>
 
 <section class="hero" id="home">
+
+  <img
+    class="character"
+    src="personagem.png"
+    alt="Personagem oficial do KARATE DO"
+  >
+
   <h1>KARATE DO</h1>
   <p>DISCIPLINA • HONRA • EVOLUÇÃO</p>
+
   <button onclick="openPage('treino')">
     INICIAR TREINAMENTO
   </button>
+
 </section>
 
 <main id="menu">
+
   <h2>ÁREAS DE TREINAMENTO</h2>
 
   <div class="cards">
+
     <div class="card" onclick="openPage('karate')">
       <div class="symbol">🥋</div>
       <h3>KARATÊ</h3>
@@ -191,6 +237,7 @@ footer {
       <h3>PROGRESSO</h3>
       <p>Acompanhe sua evolução</p>
     </div>
+
   </div>
 </main>
 
